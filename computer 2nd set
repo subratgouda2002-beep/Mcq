@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Awareness: 100 MCQ, Set 2</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#14233b;--line:#c5cfdc;--accent:#1f4fbf;--ok:#cdeed8;--no:#f8d3d3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a2b;--card:#19263c;--ink:#e6edf7;--line:#34476a;--accent:#8db0ff;--ok:#1d5236;--no:#6a2b32}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--accent);padding:10px 16px;font-weight:700;display:flex;justify-content:space-between}
+h2{font-size:1.15rem;margin:28px 0 8px}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:12px;min-width:0}
+legend{float:left;width:100%;font-weight:600;margin-bottom:8px}
+label{display:block;clear:both;border:1px solid var(--line);border-radius:4px;padding:8px;margin-top:6px;cursor:pointer}
+label.ok{background:var(--ok)}label.no{background:var(--no)}
+button{font:inherit;padding:10px 18px;border-radius:4px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+</style>
+</head>
+<body>
+<header><span>Computer MCQ Set 2</span><span id="score">Score 0, answered 0/100</span></header>
+<main><div id="quiz"></div><button id="reset">Restart quiz</button></main>
+<script>
+// Each line: question|correct|wrong|wrong|wrong
+const data={
+"Computer basics":`Who designed the stored program concept?|John von Neumann|Charles Babbage|Blaise Pascal|Tim Berners-Lee
+First computer programmer|Ada Lovelace|Grace Hopper|Alan Turing|Bill Gates
+Mechanical calculator built in 1642|Pascaline|ENIAC|UNIVAC|Abacus
+Fifth generation computers are based on|Artificial intelligence|Vacuum tubes|Transistors|Punch cards
+The IPO cycle means|Input, Process, Output|Internet, Program, Office|Input, Print, Open|Index, Process, Order
+Physical parts of a computer are called|Hardware|Software|Firmware|Freeware
+Processed data is called|Information|Instruction|Input|Code
+Computer that uses both analog and digital methods|Hybrid|Analog|Digital|Mini
+Computer literacy day is observed on|2 December|14 November|5 June|28 February
+IC chips are mostly made of|Silicon|Copper|Iron|Plastic`,
+"Input and output devices":`Which is a pointing device?|Trackball|Plotter|Speaker|Printer
+Device that converts voice into input|Microphone|Speaker|Projector|Plotter
+A plotter is mainly used for|Large drawings|Playing audio|Storing files|Reading cards
+Which is a non-impact printer?|Laser|Dot matrix|Daisy wheel|Line printer
+Laser printers use|Toner|Ribbon|Liquid ink|Chalk
+QWERTY describes a|Keyboard layout|Mouse type|Monitor size|Printer port
+Who invented the mouse?|Douglas Engelbart|Ada Lovelace|Vint Cerf|Larry Page
+Fingerprint scanners are a type of|Biometric device|Output device|Storage device|Network device
+Monitor size is measured|Diagonally|Horizontally|Vertically|By weight
+A projector is an|Output device|Input device|Storage device|Processing unit`,
+"Hardware and memory":`CPU speed is measured in|GHz|DPI|GB|Volts
+The part of the CPU that directs operations|Control unit|ALU|Cache|SMPS
+Which memory needs constant refreshing?|DRAM|SRAM|ROM|Flash
+Memory erased with ultraviolet light|EPROM|PROM|EEPROM|RAM
+A pen drive uses|Flash memory|Magnetic tape|Optical storage|Vacuum tubes
+One GB equals|1024 MB|1024 KB|1000 bits|1024 TB
+Largest of these units|Petabyte|Terabyte|Gigabyte|Megabyte
+Approximate capacity of a single-layer DVD|4.7 GB|700 MB|25 GB|1.44 MB
+USB stands for|Universal Serial Bus|United System Board|Universal System Byte|User Serial Bridge
+SMPS in a computer handles|Power supply|Sound|Display|Networking`,
+"Software":`Which is application software?|MS Excel|Linux kernel|Device driver|BIOS
+Antivirus is a type of|Utility software|Compiler|Operating system|Hardware
+Software free to try for a limited time|Shareware|Firmware|Malware|Spyware
+Translator for assembly language|Assembler|Compiler|Interpreter|Linker
+A step by step method to solve a problem|Algorithm|Bug|Protocol|Database
+A diagram of the steps in a program|Flowchart|Pie chart|Spreadsheet|Wallpaper
+Python is a|High-level language|Machine language|Assembly language|Markup language
+Who developed the C language?|Dennis Ritchie|James Gosling|Guido van Rossum|Bjarne Stroustrup
+Java was originally developed by|Sun Microsystems|Microsoft|Apple|IBM
+A software update that fixes a flaw|Patch|Cookie|Macro|Token`,
+"Operating systems":`Restarting a running computer is called|Warm booting|Cold booting|Formatting|Hibernating
+Shortcut to paste|Ctrl+V|Ctrl+P|Ctrl+C|Ctrl+B
+Shortcut to select all|Ctrl+A|Ctrl+S|Ctrl+L|Ctrl+E
+Key used to rename a selected file in Windows|F2|F1|F5|F4
+Shortcut to close the active window|Alt+F4|Ctrl+F4|Shift+F4|Alt+Tab
+Shortcut to lock a Windows PC|Windows+L|Windows+D|Windows+E|Windows+R
+Shortcut to open Task Manager|Ctrl+Shift+Esc|Ctrl+Alt+P|Alt+Shift+T|Ctrl+Esc+M
+A program in execution is called a|Process|File|Folder|Driver
+Text-based way of using an OS|CLI|GUI|API|URL
+Which company develops iOS?|Apple|Google|Microsoft|Samsung`,
+"MS Office":`Shortcut to bold text|Ctrl+B|Ctrl+I|Ctrl+U|Ctrl+D
+Shortcut to find text|Ctrl+F|Ctrl+G|Ctrl+N|Ctrl+M
+Default page orientation in Word|Portrait|Landscape|Square|Booklet
+Text repeated at the top of every page|Header|Footer|Footnote|Title
+Excel function for the mean|AVERAGE|SUM|COUNT|MEDIAN
+Excel function that counts numeric cells|COUNT|SUM|LEN|ROUND
+Symbol for an absolute cell reference|$|#|%|!
+A collection of worksheets is a|Workbook|Document|Slide|Database
+Effect between two slides|Transition|Animation path|Theme|Layout
+MS Access is used for|Databases|Presentations|Photo editing|Web browsing`,
+"Number systems":`Binary of decimal 5|101|110|011|111
+Binary of decimal 16|10000|1000|11111|10100
+Decimal of binary 1100|12|10|14|8
+Decimal of octal 17|15|17|14|16
+Hexadecimal A equals decimal|10|11|12|9
+Decimal 255 in hexadecimal|FF|EE|F0|100
+Binary 101 + 011 equals|1000|1100|0110|1001
+Digits used in octal|0 to 7|0 to 8|1 to 8|0 to 9
+ASCII code of small a|97|65|48|100
+Encoding that covers most world scripts|Unicode|ASCII|BCD|EBCDIC`,
+"Networking":`A network covering a city|MAN|LAN|PAN|WAN
+Topology where all devices share one cable|Bus|Star|Ring|Mesh
+Topology where every device links to every other|Mesh|Bus|Star|Ring
+Cable that carries data as light|Optical fibre|Coaxial|Twisted pair|Power cable
+Length of a MAC address|48 bits|32 bits|64 bits|128 bits
+Length of an IPv6 address|128 bits|32 bits|48 bits|64 bits
+Protocol that assigns IP addresses automatically|DHCP|FTP|SMTP|HTTP
+OSI layer responsible for routing|Network|Physical|Session|Application
+Lowest layer of the OSI model|Physical|Data link|Transport|Presentation
+Speed of data transfer is measured in|bps|DPI|RPM|Pixels`,
+"Internet":`HTTP stands for|HyperText Transfer Protocol|High Transfer Text Program|Hyper Terminal Tool Process|Home Text Transfer Path
+The first page of a website|Home page|Index card|Landing port|Cover sheet
+Saving a web page address for later|Bookmark|Download|Upload|Refresh
+Copying a file from your device to a server|Upload|Download|Install|Browse
+Domain ending for educational institutions|.edu|.com|.gov|.org
+Country domain of India|.in|.id|.ind|.ia
+Voice calls over the internet use|VoIP|FTP|DNS|POP3
+ISP stands for|Internet Service Provider|Internal System Protocol|Internet Secure Program|Input Signal Processor
+Online buying and selling is|E-commerce|E-learning|E-governance|E-mail
+Browser mode that does not save history locally|Private mode|Safe boot|Airplane mode|Reader view`,
+"Security, databases and new tech":`Software that secretly records your activity|Spyware|Firmware|Freeware|Middleware
+Malware disguised as useful software|Trojan horse|Worm|Spam|Cookie
+Software that records every key typed|Keylogger|Firewall|Compiler|Debugger
+Turning readable data into coded form|Encryption|Decryption|Compression|Formatting
+OTP stands for|One Time Password|Online Transfer Protocol|Open Text Program|Only Trusted Person
+A row in a database table is a|Record|Field|Key|Schema
+A column in a database table is a|Field|Record|Tuple|Query
+Key that links one table to another|Foreign key|Function key|Shortcut key|Public folder
+Technology behind Bitcoin|Blockchain|Bluetooth|Biometrics|Broadband
+VR stands for|Virtual Reality|Visual Recording|Variable RAM|Verified Route`};
+
+const quiz=document.getElementById('quiz');
+let right=0,done=0,n=0;
+function show(){document.getElementById('score').textContent=`Score ${right}, answered ${done}/100`}
+function build(){
+  quiz.innerHTML='';right=done=n=0;show();
+  for(const [topic,block] of Object.entries(data)){
+    quiz.insertAdjacentHTML('beforeend',`<h2>${topic}</h2>`);
+    for(const line of block.split('\n')){
+      const [q,...opts]=line.split('|');
+      const box=document.createElement('fieldset');
+      box.innerHTML=`<legend>${++n}. ${q}</legend>`;
+      const answer=opts[0];
+      for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+      for(const o of opts){
+        const l=document.createElement('label'),r=document.createElement('input');
+        r.type='radio';r.name='q'+n;r.value=o;
+        l.append(r,' '+o);box.append(l);
+      }
+      box.onchange=e=>{
+        done++;if(e.target.value===answer){right++}else e.target.parentNode.className='no';
+        box.querySelectorAll('input').forEach(i=>{i.disabled=true;if(i.value===answer)i.parentNode.className='ok'});
+        show();
+      };
+      quiz.append(box);
+    }
+  }
+}
+document.getElementById('reset').onclick=()=>{build();scrollTo(0,0)};
+build();
+</script>
+</body>
+</html>
