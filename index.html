@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Computer Awareness: 100 MCQ</title>
+<style>
+:root{color-scheme:light;--bg:#eef2f6;--card:#fff;--ink:#14233b;--line:#c5cfdc;--accent:#1f4fbf;--ok:#cdeed8;--no:#f8d3d3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#101a2b;--card:#19263c;--ink:#e6edf7;--line:#34476a;--accent:#8db0ff;--ok:#1d5236;--no:#6a2b32}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+header{position:sticky;top:0;background:var(--bg);border-bottom:2px solid var(--accent);padding:10px 16px;font-weight:700;display:flex;justify-content:space-between}
+h2{font-size:1.15rem;margin:28px 0 8px}
+fieldset{background:var(--card);border:1px solid var(--line);border-radius:6px;margin:0 0 12px;padding:12px;min-width:0}
+legend{float:left;width:100%;font-weight:600;margin-bottom:8px}
+label{display:block;clear:both;border:1px solid var(--line);border-radius:4px;padding:8px;margin-top:6px;cursor:pointer}
+label.ok{background:var(--ok)}label.no{background:var(--no)}
+button{font:inherit;padding:10px 18px;border-radius:4px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
+</style>
+</head>
+<body>
+<header><span>Computer MCQ</span><span id="score">Score 0, answered 0/100</span></header>
+<main><div id="quiz"></div><button id="reset">Restart quiz</button></main>
+<script>
+// Each line: question|correct|wrong|wrong|wrong
+const data={
+"Computer basics":`Father of the computer|Charles Babbage|Alan Turing|Blaise Pascal|Bill Gates
+First generation computers used|Vacuum tubes|Transistors|ICs|Microprocessors
+Second generation computers used|Transistors|Vacuum tubes|ICs|Microprocessors
+Third generation computers used|Integrated circuits|Vacuum tubes|Transistors|VLSI
+Fourth generation computers used|Microprocessors|Vacuum tubes|Transistors|Relays
+First electronic general-purpose computer|ENIAC|UNIVAC|EDSAC|Abacus
+The brain of the computer|CPU|Monitor|RAM|Hard disk
+Raw facts given to a computer are called|Data|Information|Output|Program
+Fastest type of computer|Supercomputer|Mainframe|Minicomputer|Microcomputer
+India's first supercomputer series|PARAM|ENIAC|Frontier|Summit`,
+"Input and output devices":`Which is an input device?|Scanner|Monitor|Printer|Speaker
+Which is an output device?|Plotter|Keyboard|Mouse|Joystick
+MICR is mainly used in|Banks|Cinemas|Farms|Telephones
+OMR is used to read|Marked answer sheets|Sound|Fingerprints|Magnetic ink
+Which is an impact printer?|Dot matrix|Laser|Inkjet|Thermal
+Printer quality is measured in|DPI|RPM|BPS|Hz
+Number of function keys on a standard keyboard|12|10|14|16
+A barcode reader is an|Input device|Output device|Storage device|Operating system
+A device for both input and output|Touchscreen|Scanner|Microphone|Projector
+The smallest element of a screen image|Pixel|Bit|Dot pitch|Frame`,
+"Hardware and memory":`Which memory is volatile?|RAM|ROM|Hard disk|DVD
+ROM stands for|Read Only Memory|Random Only Memory|Read Output Memory|Run Only Memory
+Fastest of these memories|Register|Cache|RAM|SSD
+One byte equals|8 bits|4 bits|16 bits|32 bits
+One KB equals|1024 bytes|1000 bits|512 bytes|1024 bits
+Four bits make a|Nibble|Byte|Word|Block
+ALU is part of the|CPU|RAM|Monitor|Hard disk
+The main circuit board is the|Motherboard|Sound card|SMPS|Heat sink
+BIOS is stored in|ROM|RAM|Cache|Register
+Which is an optical storage device?|DVD|SSD|Pen drive|Hard disk`,
+"Software":`Which is system software?|Operating system|MS Word|Photoshop|VLC
+A compiler translates|The whole program at once|One line at a time|Only comments|Only data
+An interpreter translates|Line by line|The whole program at once|Only errors|Only hardware signals
+Low-level language using mnemonics|Assembly|Python|Java|COBOL
+The only language a CPU runs directly|Machine language|Assembly|C|HTML
+An error in a program is a|Bug|Byte|Patch|Macro
+Finding and fixing errors is called|Debugging|Booting|Compiling|Formatting
+Which is open source?|Linux|Windows|macOS|MS Office
+Permanent software stored in hardware|Firmware|Freeware|Shareware|Malware
+HTML is a|Markup language|Operating system|Database|Protocol`,
+"Operating systems":`Starting a computer is called|Booting|Browsing|Logging|Debugging
+Shortcut to copy|Ctrl+C|Ctrl+X|Ctrl+V|Ctrl+Z
+Shortcut to undo|Ctrl+Z|Ctrl+Y|Ctrl+U|Ctrl+A
+Shortcut to permanently delete a file|Shift+Delete|Ctrl+Delete|Alt+Delete|Delete
+Shortcut to switch between windows|Alt+Tab|Ctrl+Tab|Shift+Tab|Alt+F4
+Deleted files first go to the|Recycle Bin|Clipboard|Desktop|Task Manager
+GUI stands for|Graphical User Interface|General User Input|Graphical Unit Interface|General Utility Interface
+The core of an operating system|Kernel|Shell|Desktop|Driver
+Which is a mobile operating system?|Android|Oracle|Intel|Chrome
+Software that lets the OS control a device|Driver|Browser|Compiler|Spreadsheet`,
+"MS Office":`Default Word file extension|.docx|.xlsx|.pptx|.txt
+Default Excel file extension|.xlsx|.docx|.pptx|.csv
+PowerPoint is used to make|Presentations|Databases|Operating systems|Antivirus
+An Excel formula begins with|=|#|@|&
+The meeting of a row and column is a|Cell|Sheet|Range|Chart
+Function that adds numbers in Excel|SUM|COUNT|MAX|AVERAGE
+Shortcut to save|Ctrl+S|Ctrl+P|Ctrl+O|Ctrl+N
+Shortcut to print|Ctrl+P|Ctrl+S|Ctrl+F|Ctrl+H
+Key that starts a slide show|F5|F1|F2|F12
+Feature for sending one letter to many people|Mail merge|Macro|Pivot table|Spell check`,
+"Number systems":`Base of the binary system|2|8|10|16
+Base of the octal system|8|2|10|16
+Base of the hexadecimal system|16|8|10|12
+Binary of decimal 10|1010|1001|1100|0110
+Decimal of binary 1111|15|14|16|11
+Hexadecimal F equals decimal|15|14|16|10
+Binary of decimal 25|11001|10101|11100|10011
+Octal of decimal 8|10|8|11|7
+ASCII code of capital A|65|97|48|90
+A bit can be|0 or 1|0 to 7|0 to 9|A to F`,
+"Networking":`Network within one building|LAN|WAN|MAN|GAN
+Largest network of these|WAN|PAN|LAN|MAN
+Topology with a central hub|Star|Ring|Bus|Mesh
+Device that joins different networks|Router|Repeater|Hub|Keyboard
+Modem stands for|Modulator-Demodulator|Modern Device Memory|Mode Emulator|Module Demand
+Layers in the OSI model|7|4|5|6
+Protocol for transferring files|FTP|SMTP|POP3|DHCP
+Protocol for sending email|SMTP|FTP|HTTP|SNMP
+Length of an IPv4 address|32 bits|64 bits|128 bits|16 bits
+Bluetooth is a type of|PAN|WAN|MAN|Wired LAN`,
+"Internet":`WWW was invented by|Tim Berners-Lee|Vint Cerf|Bill Gates|Steve Jobs
+URL stands for|Uniform Resource Locator|Universal Read Link|Uniform Remote Login|United Resource Link
+Which is a web browser?|Firefox|Google Drive|Windows|Oracle
+Which is a search engine?|Bing|Chrome|Linux|Excel
+HTTPS differs from HTTP by adding|Encryption|Graphics|Storage|Compression only
+Hidden copy field in email|BCC|CC|To|Subject
+DNS converts domain names into|IP addresses|MAC addresses|Passwords|Web pages
+Unwanted bulk email is|Spam|Cookie|Draft|Cache
+Small file a website stores in your browser|Cookie|Virus|Driver|Plugin
+ARPANET is the forerunner of the|Internet|Printer|Database|Compiler`,
+"Security, databases and new tech":`Tricking users into revealing passwords|Phishing|Booting|Caching|Mapping
+A network security barrier|Firewall|Compiler|Router cable|Spreadsheet
+Malware that copies itself across networks|Worm|Cookie|Driver|Patch
+Malware that demands money to unlock files|Ransomware|Adware|Freeware|Firmware
+DBMS stands for|Database Management System|Data Backup Management Service|Digital Base Memory System|Database Machine Software
+A field that uniquely identifies a record|Primary key|Foreign key|Index page|Query
+SQL command to read data|SELECT|DELETE|DROP|INSERT
+AI stands for|Artificial Intelligence|Automatic Input|Advanced Internet|Analog Interface
+IoT stands for|Internet of Things|Input of Text|Internet of Tools|Interface of Technology
+Which is a cloud storage service?|Google Drive|Notepad|BIOS|Paint`};
+
+const quiz=document.getElementById('quiz');
+let right=0,done=0,n=0;
+function show(){document.getElementById('score').textContent=`Score ${right}, answered ${done}/100`}
+function build(){
+  quiz.innerHTML='';right=done=n=0;show();
+  for(const [topic,block] of Object.entries(data)){
+    quiz.insertAdjacentHTML('beforeend',`<h2>${topic}</h2>`);
+    for(const line of block.split('\n')){
+      const [q,...opts]=line.split('|');
+      const box=document.createElement('fieldset');
+      box.innerHTML=`<legend>${++n}. ${q}</legend>`;
+      const answer=opts[0];
+      for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]]}
+      for(const o of opts){
+        const l=document.createElement('label'),r=document.createElement('input');
+        r.type='radio';r.name='q'+n;r.value=o;
+        l.append(r,' '+o);box.append(l);
+      }
+      box.onchange=e=>{
+        done++;if(e.target.value===answer){right++}else e.target.parentNode.className='no';
+        box.querySelectorAll('input').forEach(i=>{i.disabled=true;if(i.value===answer)i.parentNode.className='ok'});
+        show();
+      };
+      quiz.append(box);
+    }
+  }
+}
+document.getElementById('reset').onclick=()=>{build();scrollTo(0,0)};
+build();
+</script>
+</body>
+</html>
